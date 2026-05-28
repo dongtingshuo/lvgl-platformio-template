@@ -25,6 +25,10 @@ as a starting point for your own UI projects.
 2. Install the PlatformIO extension when prompted.
 3. Build or run from the PlatformIO sidebar.
 
+## Screenshot
+
+![PlatformIO Explorer](support/pio_explorer.jpg)
+
 ### Build/Run with CLI
 
 ```sh
