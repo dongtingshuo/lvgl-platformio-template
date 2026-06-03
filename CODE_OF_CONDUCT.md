@@ -1,54 +1,50 @@
-# Code of Conduct
+# Code of Conduct / 行为准则
 
-This project follows the Contributor Covenant Code of Conduct.
+English | 中文
 
-## Our Pledge
+This project follows the Contributor Covenant Code of Conduct. / 本项目遵循 Contributor Covenant 行为准则。
 
-We pledge to make participation in this project a harassment-free experience
-for everyone, regardless of age, body size, visible or invisible disability,
-ethnicity, sex characteristics, gender identity and expression, level of
-experience, education, socio-economic status, nationality, personal appearance,
-race, religion, or sexual identity and orientation.
+## Our Pledge / 我们的承诺
 
-## Our Standards
+We pledge to make participation in this project a harassment-free experience for everyone. / 我们承诺让每位参与者都能拥有不受骚扰的协作体验。
 
-Examples of behavior that contributes to a positive environment include:
+## Our Standards / 行为标准
 
-- Demonstrating empathy and kindness toward other people
-- Being respectful of differing opinions, viewpoints, and experiences
-- Giving and gracefully accepting constructive feedback
-- Accepting responsibility and apologizing to those affected by our mistakes
-- Focusing on what is best for the community
+Positive behavior includes / 鼓励的行为包括：
 
-Examples of unacceptable behavior include:
+- Demonstrating empathy and kindness toward other people. / 对他人展现同理心与善意。
+- Being respectful of differing opinions, viewpoints, and experiences. / 尊重不同意见、观点和经历。
+- Giving and gracefully accepting constructive feedback. / 提供并接受建设性反馈。
+- Accepting responsibility and apologizing to those affected by our mistakes. / 对错误承担责任，并向受影响者道歉。
+- Focusing on what is best for the community. / 聚焦对社区最有益的事情。
 
-- The use of sexualized language or imagery, and sexual attention or advances
-- Trolling, insulting or derogatory comments, and personal or political attacks
-- Public or private harassment
-- Publishing others' private information without explicit permission
-- Other conduct which could reasonably be considered inappropriate
+Unacceptable behavior includes / 不可接受的行为包括：
 
-## Enforcement
+- Sexualized language or imagery, and sexual attention or advances. / 性化语言、图像、关注或骚扰。
+- Trolling, insulting or derogatory comments, and personal or political attacks. / 挑衅、侮辱、贬损性评论，以及个人或政治攻击。
+- Public or private harassment. / 公开或私下骚扰。
+- Publishing others' private information without explicit permission. / 未经明确许可公开他人隐私信息。
+- Other conduct that could reasonably be considered inappropriate. / 其他可合理认定为不当的行为。
 
-Project maintainers are responsible for clarifying and enforcing standards.
-They may remove, edit, or reject contributions that are not aligned with this
-Code of Conduct.
+## Enforcement / 执行方式
 
-## Scope
+Project maintainers are responsible for clarifying and enforcing standards. They may remove, edit, or reject contributions that are not aligned with this Code of Conduct. / 项目维护者负责解释并执行本准则，可移除、编辑或拒绝不符合本准则的贡献。
 
-This Code of Conduct applies within all project spaces and in public spaces
-when an individual is representing the project or its community.
+## Scope / 适用范围
 
-## Enforcement Guidelines
+This Code of Conduct applies within all project spaces and in public spaces when an individual is representing the project or its community. / 本准则适用于所有项目空间，以及个人代表本项目或社区参与公共交流的场景。
 
-Project maintainers will follow these guidelines for enforcement:
+## Enforcement Guidelines / 执行准则
 
-1. Correction
-2. Warning
-3. Temporary ban
-4. Permanent ban
+Project maintainers will follow these guidelines for enforcement. / 项目维护者将按以下方式处理违规行为：
 
-## Attribution
+1. Correction / 纠正
+2. Warning / 警告
+3. Temporary ban / 临时禁止参与
+4. Permanent ban / 永久禁止参与
 
-This Code of Conduct is adapted from the Contributor Covenant, version 2.1.
-https://www.contributor-covenant.org/version/2/1/code_of_conduct.html
+## Attribution / 来源
+
+This Code of Conduct is adapted from the Contributor Covenant, version 2.1. / 本行为准则改编自 Contributor Covenant 2.1 版本。
+
+<https://www.contributor-covenant.org/version/2/1/code_of_conduct.html>
