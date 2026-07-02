@@ -1,6 +1,7 @@
 Import("env")
 import glob
 import os
+import shutil
 import subprocess
 import sys
 
@@ -25,18 +26,33 @@ def _homebrew_sdl_prefixes():
 
     return list(dict.fromkeys(os.path.realpath(path) for path in prefixes))
 
-if sys.platform.startswith("darwin"):
-    for prefix in _homebrew_sdl_prefixes():
+
+def _configure_sdl(prefixes):
+    for prefix in prefixes:
         include_dir = os.path.join(prefix, "include")
         lib_dir = os.path.join(prefix, "lib")
         if os.path.isfile(os.path.join(include_dir, "SDL2", "SDL.h")):
-            print(f"Found Homebrew SDL include path: {include_dir}")
+            print(f"Found SDL include path: {include_dir}")
             env.Append(CPPPATH=[include_dir])
             if os.path.isdir(lib_dir):
-                print(f"Found Homebrew SDL library path: {lib_dir}")
+                print(f"Found SDL library path: {lib_dir}")
                 env.Append(LIBPATH=[lib_dir])
-            break
-    else:
+            return True
+    return False
+
+if sys.platform.startswith("darwin"):
+    if not _configure_sdl(_homebrew_sdl_prefixes()):
         raise RuntimeError(
             "SDL2 headers were not found. Install them with `brew install sdl2`."
+        )
+elif sys.platform.startswith("win"):
+    prefixes = [
+        os.environ.get("MINGW_PREFIX"),
+        os.path.dirname(os.path.dirname(shutil.which("gcc") or "")),
+        r"C:\msys64\mingw64",
+        r"C:\msys64\ucrt64",
+    ]
+    if not _configure_sdl(prefix for prefix in prefixes if prefix):
+        raise RuntimeError(
+            "SDL2 headers were not found. Install mingw-w64-x86_64-SDL2 with pacman."
         )
