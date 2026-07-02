@@ -78,7 +78,8 @@ jobs:
 
 
   Windows:
-    runs-on: windows-2019
+    runs-on: windows-latest
+    timeout-minutes: 30
     steps:
       - name: Activate msys2 & mingw64
         run: |

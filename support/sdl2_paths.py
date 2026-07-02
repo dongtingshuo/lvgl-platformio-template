@@ -1,27 +1,42 @@
 Import("env")
-import sys
-import os
 import glob
+import os
+import subprocess
+import sys
+
+
+def _homebrew_sdl_prefixes():
+    """Return installed SDL2 prefixes for both old and current Homebrew names."""
+    prefixes = []
+
+    for formula in ("sdl2", "sdl2-compat"):
+        try:
+            prefix = subprocess.check_output(
+                ["brew", "--prefix", formula], text=True, stderr=subprocess.DEVNULL
+            ).strip()
+        except (FileNotFoundError, subprocess.CalledProcessError):
+            continue
+        if os.path.isdir(prefix):
+            prefixes.append(prefix)
+
+    # Keep compatibility with older installations whose opt symlink is stale.
+    for cellar in ("/opt/homebrew/Cellar", "/usr/local/Cellar"):
+        prefixes.extend(glob.glob(os.path.join(cellar, "sdl2*", "*")))
+
+    return list(dict.fromkeys(os.path.realpath(path) for path in prefixes))
 
 if sys.platform.startswith("darwin"):
-    #sdl_include_path = !find /opt/homebrew/Cellar/sdl2 -name "include" | sed "s/^/-I /"
-    sdl_include = glob.glob("/opt/homebrew/Cellar/sdl2/*/include", recursive=True)
-    if sdl_include:
-        print(f"Found Homebrew SDL include path: {sdl_include[0]}")
-        env.Append(
-            CPPPATH=sdl_include[0]
+    for prefix in _homebrew_sdl_prefixes():
+        include_dir = os.path.join(prefix, "include")
+        lib_dir = os.path.join(prefix, "lib")
+        if os.path.isfile(os.path.join(include_dir, "SDL2", "SDL.h")):
+            print(f"Found Homebrew SDL include path: {include_dir}")
+            env.Append(CPPPATH=[include_dir])
+            if os.path.isdir(lib_dir):
+                print(f"Found Homebrew SDL library path: {lib_dir}")
+                env.Append(LIBPATH=[lib_dir])
+            break
+    else:
+        raise RuntimeError(
+            "SDL2 headers were not found. Install them with `brew install sdl2`."
         )
-    sdl_lib = glob.glob("/opt/homebrew/Cellar/sdl2/**/libSDL2.a", recursive=True)
-    if sdl_lib:
-        print(f"Found Homebrew SDL lib path: {sdl_lib[0]}")
-        env.Append(
-            LIBPATH=os.path.dirname(sdl_lib[0])
-        )
-    
-    
-#breakpoint()
-    
-#print('NewENV=====================================')
-#print(env.Dump())
-#print('DefaultENV=====================================')
-#print(DefaultEnvironment().Dump())
