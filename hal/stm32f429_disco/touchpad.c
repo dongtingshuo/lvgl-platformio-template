@@ -65,6 +65,7 @@ void touchpad_init(void)
  */
 static void touchpad_read(lv_indev_t * dev, lv_indev_data_t *data)
 {
+	LV_UNUSED(dev);
 	static int16_t last_x = 0;
 	static int16_t last_y = 0;
 
@@ -90,7 +91,8 @@ static void touchpad_read(lv_indev_t * dev, lv_indev_data_t *data)
 static bool touchpad_get_xy(int16_t *x, int16_t *y)
 {
 	static int32_t _x = 0, _y = 0;
-	int16_t xDiff, yDiff, xr, yr, x_raw, y_raw;;
+	int32_t xDiff, yDiff, xr, yr, x_raw, y_raw;
+	uint16_t x_raw_unsigned, y_raw_unsigned;
 
 	bool detected;
 	detected = stmpe811_TS_DetectTouch(TS_I2C_ADDRESS);
@@ -98,7 +100,9 @@ static bool touchpad_get_xy(int16_t *x, int16_t *y)
 	if(!detected) return false;
 
 
-	stmpe811_TS_GetXY(TS_I2C_ADDRESS, &x_raw, &y_raw);
+	stmpe811_TS_GetXY(TS_I2C_ADDRESS, &x_raw_unsigned, &y_raw_unsigned);
+	x_raw = (int32_t)x_raw_unsigned;
+	y_raw = (int32_t)y_raw_unsigned;
 
 	/* Y value first correction */
 	y_raw -= 360;
@@ -108,7 +112,7 @@ static bool touchpad_get_xy(int16_t *x, int16_t *y)
 
 	/* Return y_raw position value */
 	if(yr <= 0) yr = 0;
-	else if (yr > TFT_VER_RES) yr = TFT_VER_RES - 1;
+	else if (yr >= TFT_VER_RES) yr = TFT_VER_RES - 1;
 
 	y_raw = yr;
 
@@ -121,7 +125,7 @@ static bool touchpad_get_xy(int16_t *x, int16_t *y)
 
 	/* Return X position value */
 	if(xr <= 0) xr = 0;
-	else if (xr > TFT_HOR_RES) xr = TFT_HOR_RES - 1;
+	else if (xr >= TFT_HOR_RES) xr = TFT_HOR_RES - 1;
 
 	x_raw = xr;
 	xDiff = x_raw > _x? (x_raw - _x): (_x - x_raw);
@@ -133,8 +137,8 @@ static bool touchpad_get_xy(int16_t *x, int16_t *y)
 	}
 
 	/* Update the X and Y position */
-	*x = _x;
-	*y = _y;
+	*x = (int16_t)_x;
+	*y = (int16_t)_y;
 
 	return true;
 }
