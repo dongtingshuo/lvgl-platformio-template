@@ -23,8 +23,8 @@ jobs:
           sudo apt-get update
           sudo apt-get install libsdl2-dev
 
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
           cache: pip
@@ -71,8 +71,8 @@ jobs:
         run: |
           HOMEBREW_NO_AUTO_UPDATE=1 brew install sdl2
 
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
           cache: pip
@@ -104,8 +104,8 @@ jobs:
           pacman --noconfirm -S --needed mingw-w64-x86_64-SDL2
           gcc --version
 
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
           cache: pip
