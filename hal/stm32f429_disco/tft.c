@@ -135,13 +135,25 @@ static void tft_flush(lv_display_t * disp, const lv_area_t * area, uint8_t * px_
 {
   /*Return if the area is out the screen*/
   if (area->x2 < 0)
+  {
+    lv_display_flush_ready(disp);
     return;
+  }
   if (area->y2 < 0)
+  {
+    lv_display_flush_ready(disp);
     return;
+  }
   if (area->x1 > TFT_HOR_RES - 1)
+  {
+    lv_display_flush_ready(disp);
     return;
+  }
   if (area->y1 > TFT_VER_RES - 1)
+  {
+    lv_display_flush_ready(disp);
     return;
+  }
 
   /*Truncate the area to the screen*/
   int32_t act_x1 = area->x1 < 0 ? 0 : area->x1;
@@ -219,11 +231,11 @@ static void DMA_TransferComplete(DMA_HandleTypeDef *han)
 
   if (y_fill_act > y2_fill)
   {
-    lv_disp_flush_ready(lvDisplay);
+    lv_display_flush_ready(lvDisplay);
   }
   else
   {
-    buf_to_flush += x2_flush - x1_flush + 1;
+    buf_to_flush += (size_t)(x2_flush - x1_flush + 1) * sizeof(uint16_t);
     /*##-7- Start the DMA transfer using the interrupt mode ####################*/
     /* Configure the source, destination and buffer size DMA fields and Start DMA Stream transfer */
     /* Enable All the DMA interrupts */
@@ -244,6 +256,8 @@ static void DMA_TransferComplete(DMA_HandleTypeDef *han)
   */
 static void DMA_TransferError(DMA_HandleTypeDef *han)
 {
+  LV_UNUSED(han);
+  lv_display_flush_ready(lvDisplay);
 }
 
 /**

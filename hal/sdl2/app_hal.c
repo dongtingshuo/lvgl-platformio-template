@@ -1,4 +1,7 @@
+#include <stdio.h>
+#if !defined(_WIN32)
 #include <unistd.h>
+#endif
 #define SDL_MAIN_HANDLED        /*To fix SDL's "undefined reference to WinMain" issue*/
 #include <SDL2/SDL.h>
 #include "drivers/sdl/lv_sdl_mouse.h"
@@ -18,7 +21,7 @@ static lv_indev_t *lvKeyboard;
 static void lv_log_print_g_cb(lv_log_level_t level, const char * buf)
 {
   LV_UNUSED(level);
-  LV_UNUSED(buf);
+  fputs(buf, stderr);
 }
 #endif
 
@@ -27,7 +30,7 @@ void hal_setup(void)
 {
     // Workaround for sdl2 `-m32` crash
     // https://bugs.launchpad.net/ubuntu/+source/libsdl2/+bug/1775067/comments/7
-    #ifndef WIN32
+    #if !defined(_WIN32)
         setenv("DBUS_FATAL_WARNINGS", "0", 1);
     #endif
 
@@ -51,8 +54,8 @@ void hal_loop(void)
     while(1) {
         SDL_Delay(5);
         Uint32 current = SDL_GetTicks();
-        lv_tick_inc(current - lastTick); // Update the tick timer. Tick is new for LVGL 9
+        lv_tick_inc(current - lastTick); // Update the LVGL tick timer.
         lastTick = current;
-        lv_timer_handler(); // Update the UI-
+        lv_timer_handler();
     }
 }
